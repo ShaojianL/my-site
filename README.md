@@ -1,108 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shaojian Liang — personal site
 
-## Getting Started
+A minimal personal site built with Next.js and exported as a static site for GitHub Pages. The landing page is a neon terminal typing animation.
 
-First, run the development server:
+## Get started
+
+Install Node.js 20.9 or newer, then run:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Make it yours
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The typed message and typing speed live in [`app/components/Terminal.tsx`](app/components/Terminal.tsx). The neon styling is in [`app/globals.css`](app/globals.css) under "Neon terminal landing page". The animation respects the user's reduced-motion preference.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Architecture
-
-### Layout
-
-```
+```text
 app/
-  layout.tsx              Root layout: fonts, <html>/<body>, global shell
-  globals.css             Global styles and shared component classes
-  page.tsx                "/" route
-  lib/
-    routes.ts             Route registry (single source of truth for paths)
-  <segment>/
-    page.tsx              Route UI for "/<segment>"
+  components/Terminal.tsx    Terminal typing animation (client component)
+  page.tsx                   Landing page and metadata
+  layout.tsx                 Root HTML layout
+  globals.css                Shared and terminal styles
+  activities_selection/      Existing secondary page
+  lib/routes.ts              Registry for application routes
+public/                      Static assets
+.github/workflows/nextjs.yml GitHub Pages deployment workflow
 ```
 
-### Conventions
+## Build and deploy
 
-- **Server Components by default.** Only add `"use client"` to a file that genuinely needs state, refs, or browser events. Keep client components as small and as deep in the tree as possible.
-- **Route folder names use `snake_case`** and match the URL segment exactly (e.g. `app/activities_selection` → `/activities_selection`).
-- **Never hard-code a path string.** Every route path lives in `app/lib/routes.ts` and is referenced through `AppRoutes`.
-- **Each page exports `metadata`** so the title and description are owned by the route rather than the root layout.
-- **Shared visual styles live in `globals.css`** as reusable classes (`offer-page`, `offer-panel`, `offer-button`, ...). Reuse them instead of duplicating one-off styles.
+Run `npm run lint` and `npm run build` to validate the site. The build creates a static export in `out/`; the included GitHub Actions workflow deploys it to GitHub Pages when changes are pushed to `main`.
 
-### Adding a route
-
-1. **Register the path** in [app/lib/routes.ts](app/lib/routes.ts):
-
-   ```ts
-   export const AppRoutes = {
-     home: "/",
-     activitiesSelection: "/activities_selection",
-     myNewRoute: "/my_new_route", // add here
-   } as const;
-   ```
-
-2. **Create the page** at `app/my_new_route/page.tsx`:
-
-   ```tsx
-   import type { Metadata } from "next";
-
-   export const metadata: Metadata = {
-     title: "My New Route",
-     description: "What this page is for.",
-   };
-
-   export default function MyNewRoutePage() {
-     return (
-       <main className="offer-page">
-         <div className="offer-panel">{/* ... */}</div>
-       </main>
-     );
-   }
-   ```
-
-   Name the component `<Segment>Page` in PascalCase.
-
-3. **Link to it** using the registry, never a literal string:
-
-   ```tsx
-   import Link from "next/link";
-   import { AppRoutes } from "@/app/lib/routes";
-
-   <Link href={AppRoutes.myNewRoute}>Continue</Link>;
-   ```
-
-   Prefer `<Link>` so Next.js prefetches the route. When the trigger must be a `<button>` (as with the Yes button on `/`), use `useRouter()` from `next/navigation` and call `router.prefetch(...)` on hover to keep the same behaviour.
-
-4. **Optional route files**, colocated in the same folder when needed: `loading.tsx` (streaming fallback), `error.tsx` (client error boundary), `layout.tsx` (shared UI for nested routes).
-
-5. **Verify** with `npm run lint` and `npm run build`; the new path should appear in the build's route table.
-
+[`next.config.ts`](next.config.ts) sets the production base path to `/my-site` for this GitHub Pages project site; local development uses the root path. If your GitHub Pages URL uses a different repository name, update `basePath` there before deploying. For a user or organization site served at the domain root, set it to an empty string.

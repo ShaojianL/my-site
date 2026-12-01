@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Deployed as a GitHub Pages project site, so assets must be served under /scheduler
-const basePath = "/scheduler";
+// GitHub Pages serves this project repository under /my-site.
+const basePath = process.env.NODE_ENV === "production" ? "/my-site" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
