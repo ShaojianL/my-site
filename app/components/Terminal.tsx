@@ -30,14 +30,12 @@ export default function Terminal() {
   }, []);
 
   return (
-    <main className="terminal">
-      <p className="terminal-text" aria-label={MESSAGE}>
-        <span aria-hidden="true">
-          <span className="terminal-prompt">$ </span>
-          {MESSAGE.slice(0, visibleCount)}
-          <span className="terminal-cursor" />
-        </span>
+    <div className="terminal" aria-hidden="true">
+      <p className="terminal-text">
+        <span className="terminal-prompt">$ </span>
+        {MESSAGE.slice(0, visibleCount)}
+        <span className="terminal-cursor" />
       </p>
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 # Shaojian Liang — personal site
 
-A minimal personal site built with Next.js and exported as a static site for GitHub Pages. The landing page is a neon terminal typing animation.
+A minimal personal site built with Next.js and exported as a static site for GitHub Pages. The home page shows a hero name over a dim neon terminal typing animation, with header navigation to Research, Employment, and Projects placeholder pages.
 
 ## Get started
 
@@ -15,14 +15,23 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Make it yours
 
-The typed message and typing speed live in [`app/components/Terminal.tsx`](app/components/Terminal.tsx). The neon styling is in [`app/globals.css`](app/globals.css) under "Neon terminal landing page". The animation respects the user's reduced-motion preference.
+The typed message and typing speed live in [`app/components/Terminal.tsx`](app/components/Terminal.tsx). The Pip-Boy styling is in [`app/globals.css`](app/globals.css). The animations respect the user's reduced-motion preference.
+
+To change the profile picture, replace the image import in [`app/(site)/page.tsx`](<app/(site)/page.tsx>) (or overwrite the current file in `public/`). The picture renders inside [`app/components/ProfileFrame.tsx`](app/components/ProfileFrame.tsx), which keeps a fixed frame size and scales any image to fit, whatever its aspect ratio. The education/work list is the `organizations` array in the same page file.
 
 ## Project structure
 
 ```text
 app/
-  components/Terminal.tsx    Terminal typing animation (client component)
-  page.tsx                   Landing page and metadata
+  (site)/                    Route group sharing the site header
+    layout.tsx               Header + page content
+    page.tsx                 Home: hero over the typing background
+    research/page.tsx        Research placeholder
+    employment/page.tsx      Employment placeholder
+    projects/page.tsx        Projects placeholder
+  components/
+    SiteHeader.tsx           Top navigation (Research, Employment, Projects)
+    Terminal.tsx             Terminal typing animation (client component)
   layout.tsx                 Root HTML layout
   globals.css                Shared and terminal styles
   activities_selection/      Existing secondary page
