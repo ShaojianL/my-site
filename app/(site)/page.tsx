@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FaLinkedin } from "react-icons/fa";
 import ProfileFrame from "@/app/components/ProfileFrame";
-import Terminal from "@/app/components/Terminal";
+import Terminal, { TERMINAL_MESSAGE } from "@/app/components/Terminal";
+import { LINKEDIN_URL, SITE_NAME, SITE_TAGLINE } from "@/app/lib/site";
 import profilePicture from "@/public/MacintoshGroup-scaled-no-bg.png";
 import sfuLogo from "@/public/SFU-block-logo.svg.png";
 import cfiaLogo from "@/public/960px-CFIA_wordmark.png";
@@ -14,8 +16,8 @@ const organizations = [
 ];
 
 export const metadata: Metadata = {
-  title: "Shaojian Liang",
-  description: "Hi, I'm Shaojian Liang. Solving problems is magic to me.",
+  title: SITE_NAME,
+  description: TERMINAL_MESSAGE,
 };
 
 export default function Home() {
@@ -23,10 +25,21 @@ export default function Home() {
     <>
       <Terminal />
       <main className="hero">
-        <ProfileFrame alt="Shaojian Liang" src={profilePicture} />
+        <div className="hero-portrait">
+          <ProfileFrame alt={SITE_NAME} src={profilePicture} />
+          <a
+            className="hero-linkedin"
+            href={LINKEDIN_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <FaLinkedin aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
+        </div>
         <div className="hero-intro">
-          <h1>Shaojian Liang</h1>
-          <p className="hero-tagline">Software developer</p>
+          <h1>{SITE_NAME}</h1>
+          <p className="hero-tagline">{SITE_TAGLINE}</p>
           <ul className="hero-orgs">
             {organizations.map((org) => (
               <li key={org.name}>

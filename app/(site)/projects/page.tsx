@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
+import PlaceholderPage, {
+  placeholderMetadata,
+} from "@/app/components/PlaceholderPage";
+import { SiteSections } from "@/app/lib/site";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Projects by Shaojian Liang.",
-};
+export const metadata = placeholderMetadata(SiteSections.projects.title);
 
 export default function ProjectsPage() {
-  return (
-    <main className="placeholder-page">
-      <p className="placeholder-kicker">~/projects</p>
-      <h1>Projects</h1>
-      <p className="placeholder-note">Content coming soon.</p>
-    </main>
-  );
+  return <PlaceholderPage title={SiteSections.projects.title} />;
 }

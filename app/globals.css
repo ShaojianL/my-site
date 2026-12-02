@@ -499,6 +499,41 @@ button {
   text-transform: uppercase;
 }
 
+.hero-portrait {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 20px;
+}
+
+.hero-linkedin {
+  align-items: center;
+  color: rgba(26, 255, 128, 0.75);
+  display: inline-flex;
+  font-size: 15px;
+  gap: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 150ms ease, text-shadow 150ms ease;
+  width: fit-content;
+}
+
+.hero-linkedin svg {
+  font-size: 22px;
+}
+
+.hero-linkedin:hover,
+.hero-linkedin:focus-visible {
+  color: #1aff80;
+  text-shadow: 0 0 10px rgba(26, 255, 128, 0.8);
+}
+
+.hero-linkedin:focus-visible {
+  outline: 1px solid rgba(26, 255, 128, 0.6);
+  outline-offset: 4px;
+}
+
 @media (max-width: 760px) {
   .hero {
     flex-direction: column;
