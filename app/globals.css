@@ -586,3 +586,105 @@ button {
   font-size: 15px;
   margin: 0;
 }
+
+/* Request flow diagram */
+.flow-diagram {
+  margin-top: 36px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.flow-diagram-title {
+  color: rgba(26, 255, 128, 0.75);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  margin: 0 0 28px;
+  text-transform: uppercase;
+}
+
+.flow-diagram-track {
+  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flow-diagram-step {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+}
+
+.flow-diagram-arrow {
+  color: rgba(26, 255, 128, 0.6);
+  filter: drop-shadow(0 0 6px rgba(26, 255, 128, 0.45));
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.flow-diagram-node {
+  align-items: center;
+  background: rgba(26, 255, 128, 0.04);
+  border: 1px solid rgba(26, 255, 128, 0.35);
+  border-radius: 10px;
+  box-shadow:
+    0 0 14px rgba(26, 255, 128, 0.12),
+    inset 0 0 18px rgba(26, 255, 128, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  justify-content: flex-start;
+  padding: 18px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 158px;
+}
+
+.flow-diagram-node:hover {
+  border-color: rgba(26, 255, 128, 0.75);
+  box-shadow:
+    0 0 22px rgba(26, 255, 128, 0.3),
+    inset 0 0 18px rgba(26, 255, 128, 0.08);
+}
+
+.flow-diagram-icon {
+  color: #1aff80;
+  filter: drop-shadow(0 0 8px rgba(26, 255, 128, 0.6));
+  font-size: 40px;
+}
+
+.flow-diagram-node-title {
+  color: #1aff80;
+  font-size: 14px;
+  margin: 0;
+}
+
+.flow-diagram-node-desc {
+  color: rgba(26, 255, 128, 0.55);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .flow-diagram-track {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .flow-diagram-step {
+    flex-direction: column;
+  }
+
+  .flow-diagram-arrow {
+    transform: rotate(90deg);
+  }
+
+  .flow-diagram-node {
+    width: min(100%, 300px);
+  }
+}
