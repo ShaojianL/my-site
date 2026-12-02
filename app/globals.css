@@ -589,24 +589,14 @@ button {
 
 /* Request flow diagram */
 .flow-diagram {
-  margin-top: 36px;
   max-width: 1200px;
   width: 100%;
-}
-
-.flow-diagram-title {
-  color: rgba(26, 255, 128, 0.75);
-  font-size: 18px;
-  letter-spacing: 0.08em;
-  margin: 0 0 28px;
-  text-transform: uppercase;
 }
 
 .flow-diagram-track {
   align-items: stretch;
   display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  gap: 14px;
   justify-content: center;
   list-style: none;
   margin: 0;
@@ -616,7 +606,9 @@ button {
 .flow-diagram-step {
   align-items: center;
   display: flex;
-  gap: 18px;
+  flex: 1;
+  gap: 14px;
+  min-width: 0;
 }
 
 .flow-diagram-arrow {
@@ -635,13 +627,14 @@ button {
     0 0 14px rgba(26, 255, 128, 0.12),
     inset 0 0 18px rgba(26, 255, 128, 0.05);
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
   height: 100%;
   justify-content: flex-start;
-  padding: 18px 14px;
+  min-width: 0;
+  padding: 18px 10px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  width: 158px;
 }
 
 .flow-diagram-node:hover {
@@ -677,7 +670,9 @@ button {
   }
 
   .flow-diagram-step {
+    flex: initial;
     flex-direction: column;
+    width: 100%;
   }
 
   .flow-diagram-arrow {
@@ -685,6 +680,89 @@ button {
   }
 
   .flow-diagram-node {
+    flex: initial;
     width: min(100%, 300px);
   }
+}
+
+/* Projects slide */
+.project-slide {
+  align-items: center;
+  background: #071009;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist-mono), monospace;
+  min-height: 100dvh;
+  padding: 88px 28px 40px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.slide-byline {
+  align-items: center;
+  border-bottom: 1px solid rgba(26, 255, 128, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 22px;
+  width: min(100%, 1100px);
+}
+
+.slide-byline-row {
+  align-items: center;
+  color: rgba(26, 255, 128, 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: clamp(26px, 4vw, 53px);
+  gap: 18px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.slide-byline-sub {
+  color: rgba(26, 255, 128, 0.55);
+  font-size: clamp(18px, 2.6vw, 34px);
+}
+
+.slide-org-logo {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.slide-org-logo img {
+  filter: drop-shadow(0 0 7px rgba(26, 255, 128, 0.4));
+  height: auto;
+  max-height: 1.3em;
+  max-width: 4.5em;
+  width: auto;
+}
+
+.slide-body {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  padding-top: 24px;
+  width: 100%;
+}
+
+.slide-title {
+  color: #1aff80;
+  font-size: clamp(30px, 5vw, 56px);
+  margin: 0;
+  text-shadow:
+    0 0 8px rgba(26, 255, 128, 0.7),
+    0 0 30px rgba(26, 255, 128, 0.3);
+}
+
+.slide-subtitle {
+  color: rgba(26, 255, 128, 0.6);
+  font-size: clamp(14px, 1.8vw, 17px);
+  margin: 0 0 22px;
+  max-width: 640px;
 }

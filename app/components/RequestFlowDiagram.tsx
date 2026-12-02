@@ -45,7 +45,6 @@ const FLOW_STAGES: FlowStage[] = [
 export default function RequestFlowDiagram() {
   return (
     <section className="flow-diagram" aria-label="End-to-end request flow">
-      <h2 className="flow-diagram-title">End-to-End Request Flow</h2>
       <ol className="flow-diagram-track">
         {FLOW_STAGES.map(({ icon: Icon, title, description }, index) => (
           <li key={title} className="flow-diagram-step">
