@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export const TERMINAL_MESSAGE =
-  "Build to the specification—turning every documented requirement into exactly what the software delivers.";
+  "Build to the specification - turning every documented requirement into exactly what the software delivers.";
 const TYPING_INTERVAL_MS = 70;
 
 export default function Terminal() {
